@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="primality_test_C"/>
+        <attribute name="authors" value="prochazka"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2024-09-30 08:33:16 dop."/>
+        <attribute name="created" value="cHJvY2hhemthO1YwMS1QUjsyMDI0LTA5LTIyOzA4OjIwOjA4IG9kcC47Mjg0OA=="/>
+        <attribute name="edited" value="cHJvY2hhemthO1YwMS1QUjsyMDI0LTA5LTIyOzA4OjUyOjMzIG9kcC47NDsyOTYy"/>
+        <attribute name="edited" value="cHJvY2hhemthO1UwMS1VLUtIOzIwMjQtMDktMzA7MDg6MzM6MTYgZG9wLjsxOzMwNzI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="inputNum, upperBound, test" type="Integer" array="False" size=""/>
+            <declare name="primeCheck" type="Boolean" array="False" size=""/>
+            <assign variable="primeCheck" expression="true"/>
+            <input variable="inputNum"/>
+            <if expression="inputNum % 2 == 0">
+                <then>
+                    <assign variable="primeCheck" expression="inputNum == 2"/>
+                </then>
+                <else>
+                    <assign variable="upperBound" expression="sqrt(inputNum)"/>
+                    <for variable="test" start="3" end="upperBound" direction="inc" step="2">
+                        <output expression="test" newline="True"/>
+                        <if expression="inputNum % test == 0">
+                            <then>
+                                <assign variable="primeCheck" expression="false"/>
+                                <assign variable="test" expression="upperBound"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                </else>
+            </if>
+            <output expression="primeCheck" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
